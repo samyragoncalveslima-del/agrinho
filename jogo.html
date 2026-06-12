@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz da Soja 🌱 | Agrinho 2026</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+/* ============================================================
+   SOJA SUSTENTÁVEL — JOGO EDUCATIVO
+   jogo.css — Design imersivo e gamificado
+   ============================================================ */
+
+:root {
+  --verde-escuro: #1a5c2a;
+  --verde-medio: #2d8a47;
+  --verde-claro: #4caf50;
+  --amarelo: #f9c22e;
+  --branco: #ffffff;
+  --preto: #0f1710;
+  --vermelho: #e53935;
+  --azul: #1565c0;
+  
+  --font-main: 'Poppins', sans-serif;
+  --font-title: 'Montserrat', sans-serif;
+  
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  --radius: 16px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--preto);
+  color: var(--branco);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  background-image: radial-gradient(circle at top right, #1a3c20, #0f1710);
+}
+
+/* Partículas de Fundo */
+#bgParticles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.bg-particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: floatBG 20s infinite linear;
+}
+
+@keyframes floatBG {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.2; }
+  90% { opacity: 0.2; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+.container {
+  width: 100%;
+  max-width: 800px;
+  padding: 20px;
+  position: relative;
+  z-index: 10;
+}
+
+/* ============================================================
+   ESTADOS DE TELA
+   ============================================================ */
+.screen {
+  display: none;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.screen--active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   TELA INICIAL
+   ============================================================ */
+.intro {
+  text-align: center;
+}
+
+.intro__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--verde-claro);
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-decoration: none;
+  opacity: 0.8;
+  transition: var(--transition);
+}
+
+.intro__back:hover {
+  opacity: 1;
+  transform: translateX(-5px);
+}
+
+.intro__icon {
+  font-size: 5rem;
+  margin-bottom: 10px;
+  display: block;
+  filter: drop-shadow(0 0 20px rgba(76, 175, 80, 0.4));
+}
+
+.intro__tag {
+  background-color: rgba(76, 175, 80, 0.2);
+  color: var(--verde-claro);
+  padding: 5px 15px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.intro__title {
+  font-size: 4rem;
+  font-family: var(--font-title);
+  margin: 15px 0;
+  color: var(--branco);
+}
+
+.intro__desc {
+  font-size: 1.1rem;
+  opacity: 0.8;
+  margin-bottom: 40px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.intro__stats {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.intro__stat {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: var(--radius);
+  min-width: 120px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.intro__stat-val {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--amarelo);
+}
+
+.intro__stat-label {
+  font-size: 0.75rem;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+.intro__categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.cat-tag {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 6px 15px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.btn-start {
+  background-color: var(--verde-claro);
+  color: var(--branco);
+  border: none;
+  padding: 20px 60px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 10px 30px rgba(76, 175, 80, 0.4);
+  font-family: var(--font-main);
+}
+
+.btn-start:hover {
+  transform: translateY(-5px) scale(1.05);
+  background-color: var(--branco);
+  color: var(--verde-escuro);
+}
+
+/* ============================================================
+   TELA DE JOGO
+   ============================================================ */
+.game-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.game-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.game-info__label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.6;
+}
+
+.game-info__val {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+/* Timer Circular */
+.timer-container {
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+
+.timer-svg {
+  transform: rotate(-90deg);
+}
+
+.timer-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 4;
+}
+
+.timer-bar {
+  fill: none;
+  stroke: var(--verde-claro);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 163.4;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s linear, stroke 0.3s;
+}
+
+.timer-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+/* Barra de Progresso */
+.progress-container {
+  width: 100%;
+  height: 6px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  margin-bottom: 30px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background-color: var(--verde-claro);
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+/* Card da Pergunta */
+.pergunta-card {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius);
+  padding: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pergunta-meta {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.meta-cat {
+  background-color: var(--verde-medio);
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.meta-dificuldade {
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.meta-dificuldade.facil { background-color: #43a047; }
+.meta-dificuldade.medio { background-color: #fbc02d; color: #000; }
+.meta-dificuldade.dificil { background-color: #e53935; }
+
+.pergunta-texto {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* Opções */
+.opcoes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.opcao-btn {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius);
+  padding: 20px;
+  color: var(--branco);
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.opcao-btn:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: var(--verde-claro);
+  transform: translateY(-3px);
+}
+
+.opcao-letra {
+  width: 35px;
+  height: 35px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.opcao-btn.correta {
+  background-color: var(--verde-claro);
+  border-color: var(--verde-claro);
+  animation: pulseSuccess 0.5s ease;
+}
+
+.opcao-btn.errada {
+  background-color: var(--vermelho);
+  border-color: var(--vermelho);
+  animation: shake 0.5s ease;
+}
+
+.opcao-btn.revelada {
+  opacity: 0.5;
+}
+
+@keyframes pulseSuccess {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}
+
+/* Feedback Box */
+.feedback {
+  margin-top: 30px;
+  padding: 25px;
+  border-radius: var(--radius);
+  display: none;
+  animation: slideUp 0.4s ease forwards;
+}
+
+.feedback.show { display: block; }
+
+.feedback--correto { background-color: rgba(76, 175, 80, 0.15); border: 1px solid var(--verde-claro); }
+.feedback--errado { background-color: rgba(229, 57, 53, 0.15); border: 1px solid var(--vermelho); }
+
+.feedback__title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.feedback--correto .feedback__title { color: var(--verde-claro); }
+.feedback--errado .feedback__title { color: var(--vermelho); }
+
+.feedback__text {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.btn-next {
+  margin-top: 20px;
+  background-color: var(--branco);
+  color: var(--preto);
+  border: none;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-weight: 700;
+  cursor: pointer;
+  float: right;
+  transition: var(--transition);
+}
+
+.btn-next:hover {
+  background-color: var(--amarelo);
+  transform: scale(1.05);
+}
+
+/* Combo Pop */
+.combo-pop {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  background-color: var(--amarelo);
+  color: var(--preto);
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-weight: 900;
+  font-size: 1.2rem;
+  transform: rotate(15deg) scale(0);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 5px 15px rgba(249, 194, 46, 0.4);
+}
+
+.combo-pop.show {
+  transform: rotate(15deg) scale(1);
+}
+
+/* ============================================================
+   TELA DE RESULTADO
+   ============================================================ */
+.resultado {
+  text-align: center;
+}
+
+.resultado__trofeu {
+  font-size: 6rem;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.resultado__title {
+  font-size: 2.5rem;
+  font-family: var(--font-title);
+  margin-bottom: 10px;
+}
+
+.resultado__score {
+  font-size: 4rem;
+  font-weight: 900;
+  color: var(--amarelo);
+  margin-bottom: 30px;
+}
+
+.resultado__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 40px;
+}
+
+.res-item {
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: var(--radius);
+}
+
+.res-val {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.res-label {
+  font-size: 0.7rem;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+.btn-replay {
+  background-color: var(--verde-claro);
+  color: var(--branco);
+  border: none;
+  padding: 18px 50px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-replay:hover {
+  background-color: var(--branco);
+  color: var(--verde-escuro);
+}
+
+/* Confetes */
+#confetes {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.confete {
+  position: absolute;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(720deg); }
+}
+
+/* Responsividade Jogo */
+@media (max-width: 600px) {
+  .opcoes-grid { grid-template-columns: 1fr; }
+  .intro__title { font-size: 2.5rem; }
+  .pergunta-texto { font-size: 1.2rem; }
+  .intro__stats { flex-wrap: wrap; }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Partículas de Fundo -->
+    <div id="bgParticles"></div>
+    <div id="confetesContainer"></div>
+
+    <div class="container">
+        
+        <!-- 1. TELA INICIAL -->
+        <section class="screen screen--active" id="telaInicio">
+            <div class="intro">
+                <a href="index.html" class="intro__back">← Voltar ao site</a>
+                <span class="intro__icon">🌱</span>
+                <span class="intro__tag">Agrinho 2026</span>
+                <h1 class="intro__title">Quiz da Soja</h1>
+                <p class="intro__desc">Teste seus conhecimentos sobre a produção de soja, sustentabilidade e o agronegócio brasileiro!</p>
+                
+                <div class="intro__stats">
+                    <div class="intro__stat">
+                        <span class="intro__stat-val">? 15</span>
+                        <span class="intro__stat-label">Perguntas</span>
+                    </div>
+                    <div class="intro__stat">
+                        <span class="intro__stat-val">⏱️ 20s</span>
+                        <span class="intro__stat-label">Por pergunta</span>
+                    </div>
+                    <div class="intro__stat">
+                        <span class="intro__stat-val">🏆 150</span>
+                        <span class="intro__stat-label">Pts máx/pergunta</span>
+                    </div>
+                </div>
+
+                <div class="intro__categories">
+                    <span class="cat-tag">🌿 Botânica</span>
+                    <span class="cat-tag">🚜 Produção</span>
+                    <span class="cat-tag">♻️ Sustentabilidade</span>
+                    <span class="cat-tag">📊 Economia</span>
+                    <span class="cat-tag">🔬 Tecnologia</span>
+                </div>
+
+                <button class="btn-start" id="btnIniciar">🎮 Iniciar Quiz</button>
+                <p style="margin-top: 25px; font-size: 0.8rem; opacity: 0.6;">💡 Dica: Quanto mais rápido você responder, mais pontos ganha!</p>
+            </div>
+        </section>
+
+        <!-- 2. TELA DE JOGO -->
+        <section class="screen" id="telaJogo">
+            <div class="game-header">
+                <div class="game-info">
+                    <span class="game-info__label">Pergunta</span>
+                    <span class="game-info__val" id="numPergunta">1 / 15</span>
+                </div>
+                
+                <div class="timer-container">
+                    <svg class="timer-svg" width="60" height="60">
+                        <circle class="timer-bg" cx="30" cy="30" r="26"></circle>
+                        <circle class="timer-bar" id="timerCircle" cx="30" cy="30" r="26"></circle>
+                    </svg>
+                    <span class="timer-text" id="timerNum">20</span>
+                </div>
+
+                <div class="game-info" style="text-align: right;">
+                    <span class="game-info__label">Pontuação</span>
+                    <span class="game-info__val" id="pontuacaoDisplay">0</span>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="progressoBarra"></div>
+            </div>
+
+            <div class="pergunta-card" id="perguntaCard">
+                <div class="combo-pop" id="comboDisplay">
+                    <span id="comboTexto">🔥 Combo x2!</span>
+                </div>
+                <div class="pergunta-meta">
+                    <span class="meta-cat" id="metaCategoria">Botânica</span>
+                    <span class="meta-dificuldade facil" id="metaDificuldade">Fácil</span>
+                </div>
+                <h2 class="pergunta-texto" id="perguntaTexto">Carregando pergunta...</h2>
+            </div>
+
+            <div class="opcoes-grid" id="opcoesGrid">
+                <button class="opcao-btn" data-index="0">
+                    <span class="opcao-letra">A</span> Opção 1
+                </button>
+                <button class="opcao-btn" data-index="1">
+                    <span class="opcao-letra">B</span> Opção 2
+                </button>
+                <button class="opcao-btn" data-index="2">
+                    <span class="opcao-letra">C</span> Opção 3
+                </button>
+                <button class="opcao-btn" data-index="3">
+                    <span class="opcao-letra">D</span> Opção 4
+                </button>
+            </div>
+
+            <div class="feedback" id="feedbackBox">
+                <div class="feedback__title">
+                    <span id="feedbackIcon">✅</span>
+                    <span id="feedbackTitulo">Correto!</span>
+                </div>
+                <p class="feedback__text" id="feedbackTexto">Explicação da resposta aqui.</p>
+                <button class="btn-next" id="btnProxima">Próxima →</button>
+            </div>
+        </section>
+
+        <!-- 3. TELA DE RESULTADO -->
+        <section class="screen" id="telaResultado">
+            <div class="resultado">
+                <span class="resultado__trofeu" id="resultadoTrofeu">🏆</span>
+                <h2 class="resultado__title" id="resultadoTitulo">Incrível!</h2>
+                <p id="resultadoSubtitulo">Você é um mestre da soja!</p>
+                
+                <div class="resultado__score" id="resultadoScore">0</div>
+                
+                <div class="resultado__grid">
+                    <div class="res-item">
+                        <span class="res-val" id="resAcertos">0</span>
+                        <span class="res-label">Acertos</span>
+                    </div>
+                    <div class="res-item">
+                        <span class="res-val" id="resErros">0</span>
+                        <span class="res-label">Erros</span>
+                    </div>
+                    <div class="res-item">
+                        <span class="res-val" id="resCombo">0</span>
+                        <span class="res-label">Max Combo</span>
+                    </div>
+                    <div class="res-item">
+                        <span class="res-val" id="resTempo">0s</span>
+                        <span class="res-label">Tempo Médio</span>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <div class="game-info__label" style="margin-bottom: 10px;">Desempenho Geral</div>
+                    <div class="progress-container" style="height: 12px;">
+                        <div class="progress-bar" id="desempenhoBarra" style="background: linear-gradient(90deg, var(--verde-claro), var(--amarelo));"></div>
+                    </div>
+                    <span id="desempenhoPct" style="font-weight: 800; color: var(--amarelo);">0%</span>
+                </div>
+
+                <div class="res-item" style="margin-bottom: 40px; text-align: left; border-left: 4px solid var(--amarelo);" id="classificacao">
+                    <span style="font-size: 0.8rem; opacity: 0.6; text-transform: uppercase;">Classificação</span>
+                    <div style="display: flex; align-items: center; gap: 10px; margin-top: 5px;">
+                        <span id="classIcon" style="font-size: 1.5rem;">🌟</span>
+                        <span id="classTexto" style="font-weight: 700; font-size: 1.1rem;">Especialista do Agro</span>
+                    </div>
+                </div>
+
+                <div class="res-item" style="margin-bottom: 40px; background-color: rgba(249, 194, 46, 0.1); border: 1px dashed var(--amarelo);" id="curiosidadeFinal">
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--amarelo); text-transform: uppercase;">Você sabia?</span>
+                    <p id="curiosidadeTexto" style="font-size: 0.9rem; margin-top: 10px; font-style: italic;">A soja é usada em mais de 6.000 produtos diferentes!</p>
+                </div>
+
+                <button class="btn-replay" id="btnJogarNovamente">Jogar Novamente</button>
+            </div>
+        </section>
+
+    </div>
+
+    <div id="pontosPopup" style="position: fixed; pointer-events: none; z-index: 1000; color: var(--amarelo); font-weight: 900; font-size: 2rem; display: none;">+150</div>
+
+    <script>
+/* ============================================================
+   SOJA SUSTENTÁVEL — AGRINHO 2026
+   jogo.js — Lógica completa do Quiz Educativo
+   ============================================================ */
+
+'use strict';
+
+/* ============================================================
+   BANCO DE PERGUNTAS
+   ============================================================ */
+const PERGUNTAS = [
+  {
+    categoria: '🌿 Botânica',
+    dificuldade: 'facil',
+    dificuldadeLabel: 'Fácil',
+    pergunta: 'Qual é o nome científico da soja?',
+    opcoes: ['Glycine max', 'Zea mays', 'Triticum aestivum', 'Oryza sativa'],
+    correta: 0,
+    explicacao: 'A soja é conhecida cientificamente como Glycine max, pertencente à família Fabaceae — a mesma do feijão e da ervilha.',
+    curiosidade: 'A soja é cultivada há mais de 5.000 anos na China!'
+  },
+  {
+    categoria: '📊 Economia',
+    dificuldade: 'facil',
+    dificuldadeLabel: 'Fácil',
+    pergunta: 'Qual país é atualmente o maior produtor e exportador de soja do mundo?',
+    opcoes: ['Estados Unidos', 'Argentina', 'Brasil', 'China'],
+    correta: 2,
+    explicacao: 'O Brasil é o maior produtor e exportador mundial de soja, com produção estimada em 167,9 milhões de toneladas na safra 2024/25.',
+    curiosidade: 'O Brasil ultrapassou os EUA como maior produtor de soja em 2012!'
+  },
+  {
+    categoria: '🚜 Produção',
+    dificuldade: 'facil',
+    dificuldadeLabel: 'Fácil',
+    pergunta: 'Qual é a duração média do ciclo completo da soja, do plantio à colheita?',
+    opcoes: ['30 a 60 dias', '100 a 160 dias', '200 a 250 dias', '300 a 365 dias'],
+    correta: 1,
+    explicacao: 'O ciclo completo da soja varia de 100 a 160 dias, dependendo da cultivar e da região de plantio. Os ciclos comerciais mais comuns duram entre 115 e 125 dias.',
+    curiosidade: 'Cultivares precoces podem ser colhidas em apenas 100 dias!'
+  },
+  {
+    categoria: '♻️ Sustentabilidade',
+    dificuldade: 'facil',
+    dificuldadeLabel: 'Fácil',
+    pergunta: 'Qual prática agrícola preserva a estrutura do solo, reduz a erosão e armazena carbono?',
+    opcoes: ['Aração profunda', 'Queimada controlada', 'Plantio direto', 'Irrigação por aspersão'],
+    correta: 2,
+    explicacao: 'O plantio direto mantém os resíduos vegetais na superfície do solo, preservando sua estrutura, reduzindo a erosão e contribuindo para o sequestro de carbono.',
+    curiosidade: 'O Brasil possui uma das maiores áreas de plantio direto do mundo!'
+  },
+  {
+    categoria: '🔬 Tecnologia',
+    dificuldade: 'medio',
+    dificuldadeLabel: 'Médio',
+    pergunta: 'Qual bactéria realiza a fixação biológica de nitrogênio em simbiose com as raízes da soja?',
+    opcoes: ['Rhizobium leguminosarum', 'Bradyrhizobium japonicum', 'Azospirillum brasilense', 'Bacillus subtilis'],
+    correta: 1,
+    explicacao: 'O Bradyrhizobium japonicum é a principal bactéria que forma nódulos nas raízes da soja, fixando nitrogênio atmosférico e reduzindo em até 80% a necessidade de fertilizantes nitrogenados.',
+    curiosidade: 'Essa parceria entre soja e bactérias pode economizar bilhões em fertilizantes!'
+  },
+  {
+    categoria: '🌿 Botânica',
+    dificuldade: 'medio',
+    dificuldadeLabel: 'Médio',
+    pergunta: 'Como é chamado o tipo de germinação da soja, onde os cotilédones emergem acima do solo?',
+    opcoes: ['Germinação hipógea', 'Germinação epígea', 'Germinação endospérmica', 'Germinação criptocotiledonar'],
+    correta: 1,
+    explicacao: 'A soja possui germinação epígea: os cotilédones (primeiras "folhas" da semente) emergem para fora do solo durante a germinação.',
+    curiosidade: 'Os cotilédones da soja são ricos em reservas nutritivas para a plântula!'
+  },
+  {
+    categoria: '🚜 Produção',
+    dificuldade: 'medio',
+    dificuldadeLabel: 'Médio',
+    pergunta: 'Qual é o pH ideal do solo para o cultivo da soja?',
+    opcoes: ['4,0 a 4,5', '5,0 a 5,5', '6,0 a 6,5', '7,5 a 8,0'],
+    correta: 2,
+    explicacao: 'O pH ideal para a soja é entre 6,0 e 6,5. Nessa faixa, os nutrientes ficam mais disponíveis e as bactérias fixadoras de nitrogênio trabalham melhor.',
+    curiosidade: 'A calagem com calcário é essencial para corrigir solos ácidos do Cerrado!'
+  },
+  {
+    categoria: '♻️ Sustentabilidade',
+    dificuldade: 'medio',
+    dificuldadeLabel: 'Médio',
+    pergunta: 'O Código Florestal brasileiro exige que propriedades rurais mantenham áreas de vegetação nativa. Como são chamadas essas áreas?',
+    opcoes: ['Zonas de Amortecimento', 'Reserva Legal e APPs', 'Corredolres Ecológicos', 'Unidades de Conservação'],
+    correta: 1,
+    explicacao: 'O Código Florestal exige a manutenção de Reservas Legais (RL) e Áreas de Proteção Permanente (APPs), garantindo a preservação da biodiversidade nas propriedades rurais.',
+    curiosidade: 'O Brasil tem uma das legislações ambientais mais rigorosas do mundo!'
+  },
+  {
+    categoria: '📊 Economia',
+    dificuldade: 'medio',
+    dificuldadeLabel: 'Médio',
+    pergunta: 'Qual é a principal região produtora de soja no Brasil?',
+    opcoes: ['Nordeste', 'Sul', 'Centro-Oeste', 'Sudeste'],
+    correta: 2,
+    explicacao: 'A Região Centro-Oeste, especialmente Mato Grosso, Mato Grosso do Sul e Goiás, é a principal produtora de soja do Brasil, impulsionada pelo Cerrado e pela agricultura de precisão.',
+    curiosidade: 'Mato Grosso é o maior estado produtor de soja do Brasil!'
+  },
+  {
+    categoria: '🔬 Tecnologia',
+    dificuldade: 'medio',
+    dificuldadeLabel: 'Médio',
+    pergunta: 'O que são os Grupos de Maturação Relativa (GMR) da soja?',
+    opcoes: [
+      'Classificação por tamanho do grão',
+      'Sistema que classifica cultivares pela adaptação a diferentes latitudes',
+      'Escala de qualidade proteica da soja',
+      'Índice de resistência a pragas'
+    ],
+    correta: 1,
+    explicacao: 'Os GMR classificam as cultivares de soja com base na sua adaptação a diferentes regiões e latitudes (valores de 0 a 10), indicando quais variedades são mais adequadas para cada local.',
+    curiosidade: 'Escolher o GMR errado pode reduzir drasticamente a produtividade!'
+  },
+  {
+    categoria: '🌿 Botânica',
+    dificuldade: 'dificil',
+    dificuldadeLabel: 'Difícil',
+    pergunta: 'Em qual estágio reprodutivo da soja ocorre o início do florescimento (abertura da primeira flor)?',
+    opcoes: ['R1', 'R3', 'R5', 'R7'],
+    correta: 0,
+    explicacao: 'O estágio R1 marca o início do florescimento, quando pelo menos 50% das plantas apresentam a primeira flor aberta em qualquer nó do caule principal.',
+    curiosidade: 'A nomenclatura V e R foi criada pelos pesquisadores Fehr e Caviness em 1977!'
+  },
+  {
+    categoria: '♻️ Sustentabilidade',
+    dificuldade: 'dificil',
+    dificuldadeLabel: 'Difícil',
+    pergunta: 'Qual é a principal doença fúngica que afeta a soja no Brasil e causa grandes perdas de produção?',
+    opcoes: [
+      'Mancha alvo',
+      'Ferrugem asiática da soja (Phakopsora pachyrhizi)',
+      'Podridão radicular de Phytophthora',
+      'Crestamento bacteriano'
+    ],
+    correta: 1,
+    explicacao: 'A ferrugem asiática da soja, causada pelo fungo Phakopsora pachyrhizi, é a principal doença da cultura no Brasil, podendo causar perdas de até 80% na produção se não controlada.',
+    curiosidade: 'A ferrugem asiática chegou ao Brasil em 2001 e mudou completamente o manejo da soja!'
+  },
+  {
+    categoria: '🚜 Produção',
+    dificuldade: 'dificil',
+    dificuldadeLabel: 'Difícil',
+    pergunta: 'Qual é a umidade ideal dos grãos de soja no momento da colheita para garantir qualidade e evitar perdas?',
+    opcoes: ['5 a 8%', '13 a 14%', '20 a 22%', '25 a 30%'],
+    correta: 1,
+    explicacao: 'A colheita deve ser realizada quando os grãos atingem 13 a 14% de umidade. Colheita com umidade muito alta causa deterioração; muito baixa aumenta as perdas mecânicas.',
+    curiosidade: 'Grãos colhidos com umidade acima de 18% precisam de secagem artificial!'
+  },
+  {
+    categoria: '📊 Economia',
+    dificuldade: 'dificil',
+    dificuldadeLabel: 'Difícil',
+    pergunta: 'Qual instituição de pesquisa brasileira foi fundamental para adaptar a soja ao clima tropical e ao Cerrado?',
+    opcoes: ['Instituto Agronômico de Campinas (IAC)', 'Embrapa Soja', 'MAPA — Ministério da Agricultura', 'CONAB'],
+    correta: 1,
+    explicacao: 'A Embrapa Soja, sediada em Londrina (PR), foi a principal responsável pelo desenvolvimento de cultivares adaptadas ao clima tropical e ao Cerrado brasileiro, tornando o Brasil líder mundial.',
+    curiosidade: 'A Embrapa foi criada em 1973 e transformou a agricultura brasileira!'
+  },
+  {
+    categoria: '🔬 Tecnologia',
+    dificuldade: 'dificil',
+    dificuldadeLabel: 'Difícil',
+    pergunta: 'Qual técnica agrícola de precisão utiliza drones, sensores e GPS para aplicar insumos apenas onde necessário?',
+    opcoes: [
+      'Agricultura Orgânica',
+      'Agricultura de Precisão',
+      'Agricultura Biodinâmica',
+      'Agricultura Regenerativa'
+    ],
+    correta: 1,
+    explicacao: 'A Agricultura de Precisão utiliza tecnologias como drones, sensores de solo, GPS e imagens de satélite para mapear variações na lavoura e aplicar insumos de forma localizada, reduzindo custos e impacto ambiental.',
+    curiosidade: 'Com agricultura de precisão, é possível reduzir o uso de agroquímicos em até 30%!'
+  }
+];
+
+/* ============================================================
+   CURIOSIDADES FINAIS
+   ============================================================ */
+const CURIOSIDADES_FINAIS = [
+  'O Brasil exporta mais de 96 milhões de toneladas de soja por ano, sendo o maior exportador mundial.',
+  'A soja é usada em mais de 6.000 produtos diferentes, desde alimentos até biocombustíveis e plásticos.',
+  'Uma hectare de soja pode produzir em média 3,5 toneladas de grãos no Brasil.',
+  'A soja é composta por cerca de 36-40% de proteína e 18-20% de óleo vegetal.',
+  'O plantio direto da soja contribui para o sequestro de até 1 tonelada de carbono por hectare por ano.',
+  'A fixação biológica de nitrogênio pela soja economiza mais de R$ 30 bilhões em fertilizantes por ano no Brasil.',
+  'A ferrugem asiática da soja foi detectada pela primeira vez no Brasil em 2001 e causou perdas bilionárias.',
+  'O Cerrado brasileiro, onde grande parte da soja é produzida, é considerado o "berço das águas" do Brasil.'
+];
+
+/* ============================================================
+   ESTADO DO JOGO
+   ============================================================ */
+const estado = {
+  perguntas:        [],
+  indicePergunta:   0,
+  pontuacao:        0,
+  acertos:          0,
+  erros:            0,
+  combo:            0,
+  maxCombo:         0,
+  timerInterval:    null,
+  tempoRestante:    20,
+  tempoTotal:       0,
+  temposPorPergunta:[],
+  respondeu:        false,
+  TEMPO_MAX:        20,
+  PONTOS_BASE:      100,
+  BONUS_TEMPO:      50
+};
+
+/* ============================================================
+   REFERÊNCIAS DO DOM
+   ============================================================ */
+const dom = {
+  telaInicio:     document.getElementById('telaInicio'),
+  telaJogo:       document.getElementById('telaJogo'),
+  telaResultado:  document.getElementById('telaResultado'),
+  btnIniciar:     document.getElementById('btnIniciar'),
+  btnProxima:     document.getElementById('btnProxima'),
+  btnJogarNovamente: document.getElementById('btnJogarNovamente'),
+  numPergunta:    document.getElementById('numPergunta'),
+  timerNum:       document.getElementById('timerNum'),
+  timerCircle:    document.getElementById('timerCircle'),
+  pontuacaoDisplay: document.getElementById('pontuacaoDisplay'),
+  progressoBarra: document.getElementById('progressoBarra'),
+  metaCategoria:  document.getElementById('metaCategoria'),
+  metaDificuldade:document.getElementById('metaDificuldade'),
+  perguntaCard:   document.getElementById('perguntaCard'),
+  perguntaTexto:  document.getElementById('perguntaTexto'),
+  opcoesGrid:     document.getElementById('opcoesGrid'),
+  feedbackBox:    document.getElementById('feedbackBox'),
+  feedbackIcon:   document.getElementById('feedbackIcon'),
+  feedbackTitulo: document.getElementById('feedbackTitulo'),
+  feedbackTexto:  document.getElementById('feedbackTexto'),
+  comboDisplay:   document.getElementById('comboDisplay'),
+  comboTexto:     document.getElementById('comboTexto'),
+  resultadoTrofeu:document.getElementById('resultadoTrofeu'),
+  resultadoTitulo:document.getElementById('resultadoTitulo'),
+  resultadoSubtitulo: document.getElementById('resultadoSubtitulo'),
+  resultadoScore: document.getElementById('resultadoScore'),
+  resAcertos:     document.getElementById('resAcertos'),
+  resErros:       document.getElementById('resErros'),
+  resCombo:       document.getElementById('resCombo'),
+  resTempo:       document.getElementById('resTempo'),
+  desempenhoBarra:document.getElementById('desempenhoBarra'),
+  desempenhoPct:  document.getElementById('desempenhoPct'),
+  classificacao:  document.getElementById('classificacao'),
+  classIcon:      document.getElementById('classIcon'),
+  classTexto:     document.getElementById('classTexto'),
+  curiosidadeFinal: document.getElementById('curiosidadeFinal'),
+  curiosidadeTexto: document.getElementById('curiosidadeTexto'),
+  confetesContainer: document.getElementById('confetesContainer'),
+  pontosPopup:    document.getElementById('pontosPopup'),
+  bgParticles:    document.getElementById('bgParticles')
+};
+
+/* ============================================================
+   PARTÍCULAS DE FUNDO
+   ============================================================ */
+function criarParticulas() {
+  const container = dom.bgParticles;
+  if (!container) return;
+  const cores = ['#4caf50', '#f9c22e', '#2d8a47', '#a5d6a7', '#fff9e6'];
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.classList.add('bg-particle');
+    const size = 4 + Math.random() * 12;
+    p.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      left: ${Math.random() * 100}%;
+      background: ${cores[Math.floor(Math.random() * cores.length)]};
+      opacity: ${0.1 + Math.random() * 0.2};
+      animation-duration: ${8 + Math.random() * 16}s;
+      animation-delay: ${Math.random() * 10}s;
+    `;
+    container.appendChild(p);
+  }
+}
+
+/* ============================================================
+   TROCA DE TELAS
+   ============================================================ */
+function mostrarTela(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('screen--active'));
+  const tela = document.getElementById(id);
+  if (tela) {
+    tela.classList.add('screen--active');
+    window.scrollTo(0, 0);
+  }
+}
+
+/* ============================================================
+   EMBARALHAR ARRAY (Fisher-Yates)
+   ============================================================ */
+function embaralhar(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* ============================================================
+   INICIAR JOGO
+   ============================================================ */
+function iniciarJogo() {
+  estado.perguntas        = embaralhar(PERGUNTAS).slice(0, 15);
+  estado.indicePergunta   = 0;
+  estado.pontuacao        = 0;
+  estado.acertos          = 0;
+  estado.erros            = 0;
+  estado.combo            = 0;
+  estado.maxCombo         = 0;
+  estado.tempoTotal       = 0;
+  estado.temposPorPergunta= [];
+
+  mostrarTela('telaJogo');
+  carregarPergunta();
+}
+
+/* ============================================================
+   CARREGAR PERGUNTA
+   ============================================================ */
+function carregarPergunta() {
+  const idx = estado.indicePergunta;
+  const total = estado.perguntas.length;
+  const pergunta = estado.perguntas[idx];
+
+  estado.respondeu = false;
+
+  const pct = (idx / total) * 100;
+  dom.progressoBarra.style.width = pct + '%';
+  dom.numPergunta.textContent = `${idx + 1} / ${total}`;
+
+  dom.metaCategoria.textContent = pergunta.categoria;
+  dom.metaDificuldade.textContent = pergunta.dificuldadeLabel;
+  dom.metaDificuldade.className = `meta-dificuldade ${pergunta.dificuldade}`;
+
+  dom.perguntaCard.classList.remove('pergunta-enter');
+  void dom.perguntaCard.offsetWidth; 
+  dom.perguntaCard.classList.add('pergunta-enter');
+  dom.perguntaTexto.textContent = pergunta.pergunta;
+
+  const opcoesBtns = dom.opcoesGrid.querySelectorAll('.opcao-btn');
+  const letras = ['A', 'B', 'C', 'D'];
+
+  opcoesBtns.forEach((btn, i) => {
+    btn.className = 'opcao-btn';
+    btn.disabled = false;
+    btn.innerHTML = `<span class="opcao-letra">${letras[i]}</span>${pergunta.opcoes[i]}`;
+    btn.dataset.index = i;
+    btn.style.opacity = '0';
+    btn.style.transform = 'translateY(10px)';
+    setTimeout(() => {
+      btn.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+      btn.style.opacity = '1';
+      btn.style.transform = 'translateY(0)';
+    }, 100 + i * 80);
+  });
+
+  dom.feedbackBox.classList.remove('show', 'feedback--correto', 'feedback--errado');
+  dom.comboDisplay.classList.remove('show');
+
+  iniciarTimer();
+}
+
+/* ============================================================
+   TIMER
+   ============================================================ */
+function iniciarTimer() {
+  estado.tempoRestante = estado.TEMPO_MAX;
+  atualizarTimer();
+
+  clearInterval(estado.timerInterval);
+  estado.timerInterval = setInterval(() => {
+    estado.tempoRestante--;
+    atualizarTimer();
+
+    if (estado.tempoRestante <= 0) {
+      clearInterval(estado.timerInterval);
+      if (!estado.respondeu) {
+        tempoEsgotado();
+      }
+    }
+  }, 1000);
+}
+
+function atualizarTimer() {
+  const t = estado.tempoRestante;
+  dom.timerNum.textContent = t;
+
+  const circumference = 2 * Math.PI * 26; 
+  const offset = circumference * (1 - t / estado.TEMPO_MAX);
+  dom.timerCircle.style.strokeDashoffset = offset;
+
+  if (t > 10) {
+    dom.timerCircle.style.stroke = '#4caf50';
+  } else if (t > 5) {
+    dom.timerCircle.style.stroke = '#f9c22e';
+    dom.timerNum.style.color = '#f9c22e';
+  } else {
+    dom.timerCircle.style.stroke = '#e53935';
+    dom.timerNum.style.color = '#ef9a9a';
+    dom.timerNum.style.animation = 'pulse 0.5s ease infinite';
+  }
+
+  if (t > 5) {
+    dom.timerNum.style.color = '';
+    dom.timerNum.style.animation = '';
+  }
+}
+
+function tempoEsgotado() {
+  estado.respondeu = true;
+  estado.erros++;
+  estado.combo = 0;
+
+  const pergunta = estado.perguntas[estado.indicePergunta];
+  const opcoesBtns = dom.opcoesGrid.querySelectorAll('.opcao-btn');
+  opcoesBtns.forEach(btn => btn.disabled = true);
+  opcoesBtns[pergunta.correta].classList.add('correta');
+
+  mostrarFeedback(false, '⏰ Tempo esgotado!', `A resposta correta era: "${pergunta.opcoes[pergunta.correta]}". ${pergunta.explicacao}`);
+  estado.temposPorPergunta.push(estado.TEMPO_MAX);
+}
+
+/* ============================================================
+   RESPONDER PERGUNTA
+   ============================================================ */
+function responderPergunta(indexEscolhido) {
+  if (estado.respondeu) return;
+  estado.respondeu = true;
+
+  clearInterval(estado.timerInterval);
+
+  const tempoGasto = estado.TEMPO_MAX - estado.tempoRestante;
+  estado.temposPorPergunta.push(tempoGasto);
+  estado.tempoTotal += tempoGasto;
+
+  const pergunta = estado.perguntas[estado.indicePergunta];
+  const opcoesBtns = dom.opcoesGrid.querySelectorAll('.opcao-btn');
+  const correta = pergunta.correta;
+  const acertou = indexEscolhido === correta;
+
+  opcoesBtns.forEach(btn => btn.disabled = true);
+
+  if (acertou) {
+    const bonusTempo = Math.round((estado.tempoRestante / estado.TEMPO_MAX) * estado.BONUS_TEMPO);
+    const pontosBônus = estado.combo >= 2 ? Math.round(estado.PONTOS_BASE * 0.5) : 0;
+    const pontos = estado.PONTOS_BASE + bonusTempo + pontosBônus;
+
+    estado.pontuacao += pontos;
+    estado.acertos++;
+    estado.combo++;
+    if (estado.combo > estado.maxCombo) estado.maxCombo = estado.combo;
+
+    animarPontuacao(pontos);
+    mostrarPopupPontos('+' + pontos);
+
+    opcoesBtns[indexEscolhido].classList.add('correta');
+
+    let titulo = '✅ Correto!';
+    let texto = pergunta.explicacao;
+    if (estado.combo >= 3) {
+      titulo = `🔥 Incrível! Combo x${estado.combo}!`;
+      mostrarCombo(estado.combo);
+    } else if (estado.combo === 2) {
+      titulo = '⚡ Ótimo! Combo x2!';
+      mostrarCombo(2);
+    }
+
+    mostrarFeedback(true, titulo, texto);
+    if (estado.combo >= 3) lancarConfetes(15);
+
+  } else {
+    estado.erros++;
+    estado.combo = 0;
+    opcoesBtns[indexEscolhido].classList.add('errada');
+    opcoesBtns[correta].classList.add('correta');
+    opcoesBtns.forEach((btn, i) => {
+      if (i !== indexEscolhido && i !== correta) btn.classList.add('revelada');
+    });
+    mostrarFeedback(false, '❌ Incorreto!', `A resposta correta era: "${pergunta.opcoes[correta]}". ${pergunta.explicacao}`);
+  }
+  dom.pontuacaoDisplay.textContent = estado.pontuacao;
+}
+
+function mostrarFeedback(correto, titulo, texto) {
+  dom.feedbackBox.classList.remove('feedback--correto', 'feedback--errado');
+  dom.feedbackBox.classList.add('show');
+  dom.feedbackBox.classList.add(correto ? 'feedback--correto' : 'feedback--errado');
+  dom.feedbackTitulo.textContent = titulo;
+  dom.feedbackTexto.textContent = texto;
+}
+
+function mostrarCombo(n) {
+  dom.comboTexto.textContent = `🔥 Combo x${n}!`;
+  dom.comboDisplay.classList.remove('show');
+  void dom.comboDisplay.offsetWidth;
+  dom.comboDisplay.classList.add('show');
+}
+
+function animarPontuacao(pontos) {
+  const el = dom.pontuacaoDisplay;
+  el.style.transform = 'scale(1.4)';
+  el.style.color = '#ffd54f';
+  setTimeout(() => {
+    el.style.transform = '';
+    el.style.color = '';
+  }, 400);
+}
+
+function mostrarPopupPontos(texto) {
+  const popup = dom.pontosPopup;
+  popup.textContent = texto;
+  popup.style.display = 'block';
+  popup.style.left = '50%';
+  popup.style.top  = '40%';
+  popup.style.transform = 'translateX(-50%)';
+  popup.style.animation = 'none';
+  void popup.offsetWidth;
+  popup.style.animation = 'pontosAnim 1.2s ease forwards';
+  setTimeout(() => { popup.style.display = 'none'; }, 1200);
+}
+
+function proximaPergunta() {
+  estado.indicePergunta++;
+  if (estado.indicePergunta >= estado.perguntas.length) {
+    finalizarJogo();
+  } else {
+    carregarPergunta();
+  }
+}
+
+function finalizarJogo() {
+  clearInterval(estado.timerInterval);
+  const total = estado.perguntas.length;
+  const pct   = Math.round((estado.acertos / total) * 100);
+  const tempoMedio = estado.temposPorPergunta.length
+    ? Math.round(estado.tempoTotal / estado.temposPorPergunta.length)
+    : 0;
+
+  dom.progressoBarra.style.width = '100%';
+  mostrarTela('telaResultado');
+
+  const classif = obterClassificacao(pct);
+  dom.resultadoTrofeu.textContent = classif.trofeu;
+  dom.resultadoTitulo.textContent = classif.titulo;
+  dom.resultadoSubtitulo.textContent = classif.subtitulo;
+  dom.classIcon.textContent = classif.icon;
+  dom.classTexto.textContent = classif.label;
+
+  animarContador(dom.resultadoScore, 0, estado.pontuacao, 1500);
+
+  dom.resAcertos.textContent = estado.acertos;
+  dom.resErros.textContent   = estado.erros;
+  dom.resCombo.textContent   = estado.maxCombo;
+  dom.resTempo.textContent   = tempoMedio + 's';
+
+  setTimeout(() => {
+    dom.desempenhoBarra.style.width = pct + '%';
+    dom.desempenhoPct.textContent   = pct + '%';
+  }, 500);
+
+  const curIdx = Math.floor(Math.random() * CURIOSIDADES_FINAIS.length);
+  dom.curiosidadeTexto.textContent = CURIOSIDADES_FINAIS[curIdx];
+
+  if (pct >= 70) {
+    setTimeout(() => lancarConfetes(pct >= 90 ? 50 : 25), 600);
+  }
+}
+
+function obterClassificacao(pct) {
+  if (pct === 100) return { trofeu: '🏆', titulo: 'Perfeito!', subtitulo: 'Mestre da Soja!', icon: '🌟', label: 'Mestre do Agronegócio' };
+  if (pct >= 80) return { trofeu: '🥇', titulo: 'Excelente!', subtitulo: 'Ótimo conhecimento!', icon: '🌾', label: 'Especialista em Soja' };
+  if (pct >= 60) return { trofeu: '🥈', titulo: 'Muito Bom!', subtitulo: 'Conhece bem a soja!', icon: '🌿', label: 'Produtor Rural' };
+  if (pct >= 40) return { trofeu: '🥉', titulo: 'Bom trabalho!', subtitulo: 'Continue aprendendo!', icon: '🌱', label: 'Aprendiz do Agro' };
+  return { trofeu: '📚', titulo: 'Continue estudando!', subtitulo: 'Explore o site!', icon: '🫘', label: 'Iniciante' };
+}
+
+function animarContador(el, inicio, fim, duracao) {
+  const start = performance.now();
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const tick = (now) => {
+    const elapsed  = now - start;
+    const progress = Math.min(elapsed / duracao, 1);
+    el.textContent = Math.round(easeOut(progress) * (fim - inicio) + inicio);
+    if (progress < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+function lancarConfetes(quantidade) {
+  const container = dom.confetesContainer;
+  const cores = ['#4caf50', '#f9c22e', '#e53935', '#1565c0', '#ff6f00', '#a5d6a7', '#fff9e6'];
+  for (let i = 0; i < quantidade; i++) {
+    setTimeout(() => {
+      const c = document.createElement('div');
+      c.classList.add('confete');
+      c.style.cssText = `left: ${Math.random() * 100}%; top: -10px; background: ${cores[Math.floor(Math.random() * cores.length)]}; width: ${6 + Math.random() * 10}px; height: ${6 + Math.random() * 10}px; border-radius: ${Math.random() > 0.5 ? '50%' : '2px'}; animation: fall ${1.5 + Math.random() * 2}s linear forwards;`;
+      container.appendChild(c);
+      setTimeout(() => c.remove(), 3000);
+    }, i * 60);
+  }
+}
+
+dom.btnIniciar.addEventListener('click', iniciarJogo);
+dom.btnProxima.addEventListener('click', proximaPergunta);
+dom.btnJogarNovamente.addEventListener('click', iniciarJogo);
+dom.opcoesGrid.addEventListener('click', (e) => {
+  const btn = e.target.closest('.opcao-btn');
+  if (!btn || btn.disabled) return;
+  responderPergunta(parseInt(btn.dataset.index, 10));
+});
+
+document.addEventListener('keydown', (e) => {
+  const tela = document.querySelector('.screen--active');
+  if (!tela) return;
+  if (tela.id === 'telaJogo') {
+    if (!estado.respondeu) {
+      const map = { '1': 0, '2': 1, '3': 2, '4': 3 };
+      if (map[e.key] !== undefined) responderPergunta(map[e.key]);
+    } else if (e.key === 'Enter' || e.key === ' ') proximaPergunta();
+  } else if (tela.id === 'telaResultado' && e.key === 'Enter') iniciarJogo();
+});
+
+criarParticulas();
+    </script>
+</body>
+</html>

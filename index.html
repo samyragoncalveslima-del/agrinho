@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soja Sustentável | Agrinho 2026</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+/* ============================================================
+   SOJA SUSTENTÁVEL — AGRINHO 2026
+   style.css — Estilos profissionais e modernos
+   ============================================================ */
+
+:root {
+  /* Paleta de Cores — Agro & Sustentabilidade */
+  --verde-escuro: #1a5c2a;
+  --verde-medio: #2d8a47;
+  --verde-claro: #4caf50;
+  --verde-suave: #e8f5e9;
+  --amarelo: #f9c22e;
+  --amarelo-escuro: #d4a017;
+  --branco: #ffffff;
+  --cinza-claro: #f4f7f6;
+  --cinza-texto: #444444;
+  --preto: #1a1a1a;
+  
+  /* Tipografia */
+  --font-main: 'Poppins', sans-serif;
+  --font-title: 'Montserrat', sans-serif;
+  
+  /* Sombras e Bordas */
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.12);
+  --radius: 12px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================================
+   1. RESET & BASE
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--cinza-claro);
+  color: var(--cinza-texto);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-title);
+  color: var(--verde-escuro);
+  font-weight: 700;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+section {
+  padding: 100px 0;
+}
+
+/* ============================================================
+   2. HEADER & NAV
+   ============================================================ */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: var(--transition);
+}
+
+.header--scrolled {
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 12px 0;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--verde-escuro);
+  font-family: var(--font-title);
+}
+
+.logo span {
+  color: var(--verde-claro);
+}
+
+.nav__list {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.nav__link {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--preto);
+  position: relative;
+}
+
+.nav__link:hover {
+  color: var(--verde-medio);
+}
+
+.nav__link::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--verde-claro);
+  transition: var(--transition);
+}
+
+.nav__link:hover::after {
+  width: 100%;
+}
+
+.nav__link.active {
+  color: var(--verde-medio);
+}
+
+.nav__link.active::after {
+  width: 100%;
+}
+
+.btn-jogo {
+  background-color: var(--amarelo);
+  color: var(--verde-escuro);
+  padding: 10px 20px;
+  border-radius: 50px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(249, 194, 46, 0.3);
+}
+
+.btn-jogo:hover {
+  background-color: var(--verde-escuro);
+  color: var(--amarelo);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(26, 92, 42, 0.2);
+}
+
+/* ============================================================
+   3. HERO SECTION
+   ============================================================ */
+.hero {
+  height: 100vh;
+  min-height: 700px;
+  background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--verde-medio) 100%);
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  color: var(--branco);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("https://www.transparenttextures.com/patterns/natural-paper.png");
+  opacity: 0.1;
+}
+
+/* Partículas animadas de fundo */
+.hero__particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  background-color: var(--amarelo);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: float 15s infinite linear;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.3; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+.hero__content {
+  position: relative;
+  z-index: 10;
+  max-width: 800px;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.hero__badge {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.15);
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 25px;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hero__title {
+  font-size: 4.5rem;
+  line-height: 1.1;
+  margin-bottom: 25px;
+  color: var(--branco);
+}
+
+.hero__title--yellow {
+  color: var(--amarelo);
+}
+
+.hero__subtitle {
+  font-size: 1.25rem;
+  margin-bottom: 40px;
+  opacity: 0.9;
+  font-weight: 300;
+}
+
+.hero__btns {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.btn {
+  padding: 16px 35px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: var(--transition);
+}
+
+.btn--primary {
+  background-color: var(--verde-claro);
+  color: var(--branco);
+}
+
+.btn--primary:hover {
+  background-color: var(--branco);
+  color: var(--verde-escuro);
+  transform: translateY(-5px);
+}
+
+.btn--outline {
+  border: 2px solid var(--branco);
+  color: var(--branco);
+}
+
+.btn--outline:hover {
+  background-color: var(--branco);
+  color: var(--verde-escuro);
+  transform: translateY(-5px);
+}
+
+.hero__scroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.hero__scroll-icon {
+  width: 25px;
+  height: 40px;
+  border: 2px solid var(--branco);
+  border-radius: 20px;
+  position: relative;
+}
+
+.hero__scroll-icon::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 8px;
+  background-color: var(--branco);
+  border-radius: 2px;
+  animation: scroll 2s infinite;
+}
+
+@keyframes scroll {
+  0% { transform: translate(-50%, 0); opacity: 1; }
+  100% { transform: translate(-50%, 15px); opacity: 0; }
+}
+
+/* ============================================================
+   4. SOBRE A SOJA
+   ============================================================ */
+.section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 60px;
+}
+
+.section-tag {
+  color: var(--verde-claro);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+
+.sobre__grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.sobre__text p {
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+}
+
+.sobre__cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.info-card {
+  background-color: var(--branco);
+  padding: 30px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.info-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-hover);
+}
+
+.info-card__icon {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.info-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.info-card p {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* ============================================================
+   5. CICLO DE PRODUÇÃO (Timeline)
+   ============================================================ */
+.ciclo {
+  background-color: var(--verde-suave);
+}
+
+.timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 100%;
+  background-color: var(--verde-claro);
+  opacity: 0.3;
+}
+
+.timeline__item {
+  margin-bottom: 60px;
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.timeline__item:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.timeline__dot {
+  width: 50px;
+  height: 50px;
+  background-color: var(--verde-escuro);
+  border: 5px solid var(--branco);
+  border-radius: 50%;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--branco);
+  font-weight: 800;
+  box-shadow: 0 0 0 10px rgba(76, 175, 80, 0.1);
+}
+
+.timeline__content {
+  width: 45%;
+  background-color: var(--branco);
+  padding: 30px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.timeline__icon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.timeline__step {
+  color: var(--verde-claro);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  display: block;
+}
+
+/* ============================================================
+   6. SUSTENTABILIDADE
+   ============================================================ */
+.sustent-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.sustent-card {
+  background-color: var(--branco);
+  padding: 40px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: var(--transition);
+  border-bottom: 5px solid transparent;
+}
+
+.sustent-card:hover {
+  border-bottom-color: var(--verde-claro);
+  transform: translateY(-10px);
+}
+
+.sustent-card__icon {
+  width: 80px;
+  height: 80px;
+  background-color: var(--verde-suave);
+  color: var(--verde-medio);
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin: 0 auto 25px;
+  transition: var(--transition);
+}
+
+.sustent-card:hover .sustent-card__icon {
+  background-color: var(--verde-claro);
+  color: var(--branco);
+  transform: rotateY(180deg);
+}
+
+/* ============================================================
+   7. DADOS & ESTATÍSTICAS
+   ============================================================ */
+.dados {
+  background-color: var(--preto);
+  color: var(--branco);
+}
+
+.dados .section-title {
+  color: var(--branco);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-bottom: 80px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--amarelo);
+  display: block;
+  margin-bottom: 10px;
+}
+
+.stat-label {
+  font-size: 1rem;
+  opacity: 0.8;
+  font-weight: 600;
+}
+
+.chart-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.bar-item {
+  margin-bottom: 25px;
+}
+
+.bar-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.bar-bg {
+  height: 12px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--verde-claro), var(--amarelo));
+  width: 0;
+  transition: width 2s cubic-bezier(0.1, 0, 0.2, 1);
+}
+
+/* ============================================================
+   8. CALL TO ACTION (Jogo)
+   ============================================================ */
+.cta {
+  padding: 0;
+}
+
+.cta-box {
+  background: linear-gradient(135deg, var(--verde-escuro) 0%, var(--verde-medio) 100%);
+  border-radius: 30px;
+  padding: 80px;
+  color: var(--branco);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-box::after {
+  content: '🎮';
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  font-size: 15rem;
+  opacity: 0.05;
+  transform: rotate(-15deg);
+}
+
+.cta__content h2 {
+  color: var(--branco);
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.cta__content p {
+  font-size: 1.2rem;
+  margin-bottom: 40px;
+  opacity: 0.9;
+}
+
+.jogo-preview {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 30px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.jogo-preview__header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.jogo-preview__question {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.jogo-preview__opts {
+  display: grid;
+  gap: 10px;
+}
+
+.jogo-preview__opt {
+  padding: 12px 20px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  font-size: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.jogo-preview__opt--correct {
+  background-color: var(--verde-claro);
+  border-color: var(--verde-claro);
+}
+
+/* ============================================================
+   9. FOOTER
+   ============================================================ */
+.footer {
+  background-color: var(--cinza-claro);
+  padding: 80px 0 30px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+.footer-about .logo {
+  margin-bottom: 20px;
+}
+
+.footer-about p {
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+
+.footer-links h4 {
+  margin-bottom: 25px;
+  font-size: 1.1rem;
+}
+
+.footer-links ul li {
+  margin-bottom: 12px;
+}
+
+.footer-links ul li a {
+  opacity: 0.7;
+  font-size: 0.95rem;
+}
+
+.footer-links ul li a:hover {
+  opacity: 1;
+  color: var(--verde-claro);
+  padding-left: 5px;
+}
+
+.footer-bottom {
+  padding-top: 30px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+/* ============================================================
+   10. RESPONSIVIDADE
+   ============================================================ */
+@media (max-width: 1024px) {
+  .hero__title { font-size: 3.5rem; }
+  .sobre__grid { grid-template-columns: 1fr; }
+  .sustent-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .cta-box { grid-template-columns: 1fr; padding: 40px; }
+}
+
+@media (max-width: 768px) {
+  .nav__list { display: none; }
+  .hero__title { font-size: 2.8rem; }
+  .timeline::before { left: 20px; }
+  .timeline__item { flex-direction: row !important; }
+  .timeline__dot { left: 20px; }
+  .timeline__content { width: calc(100% - 60px); margin-left: 60px; }
+  .sustent-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+  .hero__title { font-size: 2.2rem; }
+  .hero__btns { flex-direction: column; }
+  .footer-grid { grid-template-columns: 1fr; }
+}
+
+/* Animações de Scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal--active {
+  opacity: 1;
+  transform: translateY(0);
+}
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#hero" class="logo">🌱 Soja <span>Sustentável</span></a>
+                <ul class="nav__list">
+                    <li><a href="#hero" class="nav__link">Início</a></li>
+                    <li><a href="#sobre" class="nav__link">Sobre a Soja</a></li>
+                    <li><a href="#ciclo" class="nav__link">Ciclo de Produção</a></li>
+                    <li><a href="#sustentabilidade" class="nav__link">Sustentabilidade</a></li>
+                    <li><a href="#dados" class="nav__link">Dados</a></li>
+                    <li><a href="jogo.html" class="btn-jogo">🎮 Jogar</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero__particles" id="heroParticles"></div>
+        <div class="container">
+            <div class="hero__content">
+                <span class="hero__badge">🏆 Agrinho 2026</span>
+                <h1 class="hero__title">Agro Forte, <br> <span class="hero__title--yellow">Futuro Sustentável</span></h1>
+                <h1 class="hero__title">samyra <br> <span class="hero__title--yellow">colegio paulo freire</span></h1>
+                <p class="hero__subtitle">Descubra como a produção de soja alia alta produtividade, <br> tecnologia e respeito ao meio ambiente.</p>
+                <div class="hero__btns">
+                    <a href="#sobre" class="btn btn--primary">Explorar</a>
+                    <a href="jogo.html" class="btn btn--outline">🎮 Jogar Agora</a>
+                </div>
+            </div>
+        </div>
+        <div class="hero__scroll">
+            <span>Role para baixo</span>
+            <div class="hero__scroll-icon"></div>
+        </div>
+    </section>
+
+    <!-- Sobre a Soja -->
+    <section class="sobre" id="sobre">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Conhecimento</span>
+                <h2 class="section-title">O que é a Soja?</h2>
+                <p>A soja (<em>Glycine max</em>) é uma leguminosa da família Fabaceae, originária da Ásia, que se tornou um dos cultivos mais importantes do planeta. No Brasil, é a principal cultura agrícola e representa um papel estratégico na economia nacional e na segurança alimentar global.</p>
+            </div>
+            <div class="sobre__grid">
+                <div class="sobre__cards">
+                    <div class="info-card reveal">
+                        <span class="info-card__icon">🌍</span>
+                        <h3>Origem</h3>
+                        <p>Cultivada há mais de 5.000 anos na China, a soja chegou ao Brasil no século XIX e foi adaptada ao clima tropical graças à pesquisa da Embrapa.</p>
+                    </div>
+                    <div class="info-card reveal">
+                        <span class="info-card__icon">🧬</span>
+                        <h3>Composição</h3>
+                        <p>Rica em proteínas (36–40%), lipídios, fibras e minerais. É a principal fonte vegetal de proteína para alimentação humana e animal no mundo.</p>
+                    </div>
+                    <div class="info-card reveal">
+                        <span class="info-card__icon">💰</span>
+                        <h3>Economia</h3>
+                        <p>O Brasil é o maior produtor e exportador mundial de soja, com produção estimada em 167,9 milhões de toneladas na safra 2024/25.</p>
+                    </div>
+                    <div class="info-card reveal">
+                        <span class="info-card__icon">🔬</span>
+                        <h3>Tecnologia</h3>
+                        <p>Sementes melhoradas geneticamente, plantio direto e agricultura de precisão elevaram a produtividade e reduziram o impacto ambiental.</p>
+                    </div>
+                </div>
+                <div class="sobre__text reveal">
+                    <img src="https://images.unsplash.com/photo-1594761053847-735996078393?auto=format&fit=crop&q=80&w=800" alt="Plantação de Soja" style="border-radius: 20px; box-shadow: var(--shadow);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ciclo de Produção -->
+    <section class="ciclo" id="ciclo">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Do Campo ao Grão</span>
+                <h2 class="section-title">Ciclo de Produção da Soja</h2>
+                <p>O ciclo completo da soja vai de 100 a 160 dias, dividido em fases vegetativas e reprodutivas. Cada etapa exige cuidados específicos para garantir máxima produtividade.</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline__item reveal">
+                    <div class="timeline__dot">1</div>
+                    <div class="timeline__content">
+                        <span class="timeline__step">Pré-plantio</span>
+                        <span class="timeline__icon">🧪</span>
+                        <h3>Preparo do Solo</h3>
+                        <p>Análise e correção do solo com calcário e gesso. O pH ideal é entre 6,0 e 6,5. O plantio direto preserva a estrutura e reduz a erosão.</p>
+                    </div>
+                </div>
+
+                <div class="timeline__item reveal">
+                    <div class="timeline__dot">2</div>
+                    <div class="timeline__content">
+                        <span class="timeline__step">Fase Vegetativa (V)</span>
+                        <span class="timeline__icon">🌱</span>
+                        <h3>Semeadura</h3>
+                        <p>Sementes tratadas com inoculantes (bactérias fixadoras de N). Plantio entre out/dez, profundidade de 3 a 5 cm.</p>
+                    </div>
+                </div>
+
+                <div class="timeline__item reveal">
+                    <div class="timeline__dot">3</div>
+                    <div class="timeline__content">
+                        <span class="timeline__step">Estágios V1 a V9</span>
+                        <span class="timeline__icon">🌿</span>
+                        <h3>Crescimento</h3>
+                        <p>Desenvolvimento de raízes e folhas. Monitoramento constante de pragas (lagartas) e doenças (ferrugem asiática).</p>
+                    </div>
+                </div>
+
+                <div class="timeline__item reveal">
+                    <div class="timeline__dot">4</div>
+                    <div class="timeline__content">
+                        <span class="timeline__step">Estágios R1 a R4</span>
+                        <span class="timeline__icon">🌸</span>
+                        <h3>Floração</h3>
+                        <p>As flores se autofecundam e dão origem às vagens. Período crítico onde o estresse hídrico pode causar queda de flores.</p>
+                    </div>
+                </div>
+
+                <div class="timeline__item reveal">
+                    <div class="timeline__dot">5</div>
+                    <div class="timeline__content">
+                        <span class="timeline__step">Estágios R5 a R6</span>
+                        <span class="timeline__icon">🫘</span>
+                        <h3>Enchimento de Grãos</h3>
+                        <p>Os grãos acumulam proteínas e óleos. A planta direciona todos os nutrientes para as vagens para garantir peso e qualidade.</p>
+                    </div>
+                </div>
+
+                <div class="timeline__item reveal">
+                    <div class="timeline__dot">6</div>
+                    <div class="timeline__content">
+                        <span class="timeline__step">Estágios R7 a R8</span>
+                        <span class="timeline__icon">🚜</span>
+                        <h3>Colheita</h3>
+                        <p>As vagens amarelam e os grãos atingem 13-14% de umidade. A colheita mecanizada preserva a qualidade para o mercado.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustentabilidade -->
+    <section class="sustentabilidade" id="sustentabilidade">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Meio Ambiente</span>
+                <h2 class="section-title">Soja e Sustentabilidade</h2>
+                <p>A agricultura moderna busca o equilíbrio entre produção eficiente e preservação ambiental. A soja brasileira é produzida com práticas cada vez mais sustentáveis.</p>
+            </div>
+
+            <div class="sustent-grid">
+                <div class="sustent-card reveal">
+                    <div class="sustent-card__icon">🌲</div>
+                    <h3>Reserva Legal</h3>
+                    <p>O Código Florestal exige a manutenção de áreas de vegetação nativa preservada em todas as propriedades rurais.</p>
+                </div>
+                <div class="sustent-card reveal">
+                    <div class="sustent-card__icon">💧</div>
+                    <h3>Gestão da Água</h3>
+                    <p>O plantio direto melhora a infiltração de água e reduz o escoamento, preservando as bacias hidrográficas.</p>
+                </div>
+                <div class="sustent-card reveal">
+                    <div class="sustent-card__icon">☀️</div>
+                    <h3>Fixação de Nitrogênio</h3>
+                    <p>Bactérias simbióticas fixam nitrogênio do ar, reduzindo drasticamente o uso de fertilizantes químicos sintéticos.</p>
+                </div>
+                <div class="sustent-card reveal">
+                    <div class="sustent-card__icon">🌍</div>
+                    <h3>Sequestro de Carbono</h3>
+                    <p>O solo bem manejado armazena carbono, ajudando a combater as mudanças climáticas e o aquecimento global.</p>
+                </div>
+                <div class="sustent-card reveal">
+                    <div class="sustent-card__icon">🔄</div>
+                    <h3>Rotação de Culturas</h3>
+                    <p>Alternar soja com milho ou pastagens melhora a saúde do solo e quebra o ciclo de pragas naturalmente.</p>
+                </div>
+                <div class="sustent-card reveal">
+                    <div class="sustent-card__icon">🤖</div>
+                    <h3>Agricultura de Precisão</h3>
+                    <p>Drones e sensores permitem aplicar insumos apenas onde necessário, reduzindo desperdícios e custos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dados e Estatísticas -->
+    <section class="dados" id="dados">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag">Em Números</span>
+                <h2 class="section-title">A Soja em Dados</h2>
+                <p>O Brasil lidera a produção mundial de soja. Veja os números que mostram a força do agronegócio brasileiro.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item reveal">
+                    <span class="stat-number" data-target="167">0</span>
+                    <span class="stat-label">Produção 24/25 (Mi/t)</span>
+                </div>
+                <div class="stat-item reveal">
+                    <span class="stat-number" data-target="96">0</span>
+                    <span class="stat-label">Exportações (Mi/t)</span>
+                </div>
+                <div class="stat-item reveal">
+                    <span class="stat-number" data-target="47">0</span>
+                    <span class="stat-label">Área Plantada (Mi/ha)</span>
+                </div>
+                <div class="stat-item reveal">
+                    <span class="stat-number" data-target="80">0</span>
+                    <span class="stat-label">% Menos Nitrogênio</span>
+                </div>
+            </div>
+
+            <div class="chart-container reveal">
+                <h3 style="color: white; margin-bottom: 30px; text-align: center;">Maiores Produtores Mundiais (24/25)</h3>
+                
+                <div class="bar-item">
+                    <div class="bar-info"><span>🇧🇷 Brasil</span> <span>167.9 Mi/t</span></div>
+                    <div class="bar-bg"><div class="bar-fill" data-width="100%"></div></div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-info"><span>🇺🇸 Estados Unidos</span> <span>124.8 Mi/t</span></div>
+                    <div class="bar-bg"><div class="bar-fill" data-width="74%"></div></div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-info"><span>🇦🇷 Argentina</span> <span>51.0 Mi/t</span></div>
+                    <div class="bar-bg"><div class="bar-fill" data-width="30%"></div></div>
+                </div>
+                <div class="bar-item">
+                    <div class="bar-info"><span>🇨🇳 China</span> <span>20.7 Mi/t</span></div>
+                    <div class="bar-bg"><div class="bar-fill" data-width="12%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action (Jogo) -->
+    <section class="cta" id="jogo">
+        <div class="container">
+            <div class="cta-box reveal">
+                <div class="cta__content">
+                    <h2>Teste seus <br> conhecimentos!</h2>
+                    <p>Preparamos um quiz interativo e lúdico para você testar tudo o que aprendeu sobre a produção de soja e sustentabilidade.</p>
+                    <a href="jogo.html" class="btn btn--primary">🎮 Iniciar o Jogo</a>
+                </div>
+                <div class="jogo-preview">
+                    <div class="jogo-preview__header">
+                        <span>Pergunta 1/15</span>
+                        <span>⏱️ 20s</span>
+                    </div>
+                    <div class="jogo-preview__question">Qual é o nome científico da soja?</div>
+                    <div class="jogo-preview__opts">
+                        <div class="jogo-preview__opt">Zea mays</div>
+                        <div class="jogo-preview__opt jogo-preview__opt--correct">Glycine max</div>
+                        <div class="jogo-preview__opt">Triticum aestivum</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo">🌱 Soja <span>Sustentável</span></a>
+                    <p>Projeto educativo desenvolvido para o concurso Agrinho 2026. Promovendo o conhecimento sobre o agronegócio sustentável no Brasil.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="#hero">Início</a></li>
+                        <li><a href="#sobre">Sobre a Soja</a></li>
+                        <li><a href="#ciclo">Ciclo de Produção</a></li>
+                        <li><a href="#sustentabilidade">Sustentabilidade</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Recursos</h4>
+                    <ul>
+                        <li><a href="jogo.html">Quiz Interativo</a></li>
+                        <li><a href="#dados">Dados Estatísticos</a></li>
+                        <li><a href="https://www.embrapa.br/soja" target="_blank">Embrapa Soja</a></li>
+                        <li><a href="https://sistemafaep.org.br/agrinho/" target="_blank">Agrinho PR</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Agrinho 2026</h4>
+                    <p style="font-size: 0.9rem; opacity: 0.7;">"Agro Forte, Futuro Sustentável"</p>
+                    <div style="margin-top: 20px; font-size: 1.5rem;">🌾🚜🇧🇷</div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Projeto Agrinho. Todos os direitos reservados.</p>
+                <p>Feito com ❤️ para o futuro do campo.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+/* ============================================================
+   SOJA SUSTENTÁVEL — AGRINHO 2026
+   main.js — Interatividade e Animações
+   ============================================================ */
+
+'use strict';
+
+// Atalhos úteis
+const $ = (el) => document.querySelector(el);
+const $$ = (el) => document.querySelectorAll(el);
+
+/* ============================================================
+   1. HEADER SCROLL EFFECT
+   ============================================================ */
+(function initHeader() {
+  const header = $('#header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      header.classList.add('header--scrolled');
+    } else {
+      header.classList.remove('header--scrolled');
+    }
+  });
+})();
+
+/* ============================================================
+   2. HERO PARTICLES
+   ============================================================ */
+(function initParticles() {
+  const container = $('#heroParticles');
+  if (!container) return;
+  const count = 15;
+  for (let i = 0; i < count; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    const size = Math.random() * 15 + 5;
+    const left = Math.random() * 100;
+    const duration = Math.random() * 10 + 10;
+    const delay = Math.random() * 5;
+    particle.style.width = `${size}px`;
+    particle.style.height = `${size}px`;
+    particle.style.left = `${left}%`;
+    particle.style.bottom = `-20px`;
+    particle.style.animationDuration = `${duration}s`;
+    particle.style.animationDelay = `${delay}s`;
+    container.appendChild(particle);
+  }
+})();
+
+/* ============================================================
+   3. REVEAL ON SCROLL (Intersection Observer)
+   ============================================================ */
+(function initReveal() {
+  const reveals = $$('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('reveal--active');
+        // Se tiver contadores dentro, inicia eles
+        const counters = entry.target.querySelectorAll('.stat-number');
+        counters.forEach(c => startCounter(c));
+        // Se tiver barras dentro, inicia elas
+        const bars = entry.target.querySelectorAll('.bar-fill');
+        bars.forEach(b => {
+          b.style.width = b.dataset.width;
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+})();
+
+/* ============================================================
+   4. COUNTER ANIMATION
+   ============================================================ */
+function startCounter(el) {
+  if (el.dataset.started) return;
+  el.dataset.started = "true";
+  const target = parseInt(el.dataset.target);
+  const duration = 2000;
+  const step = target / (duration / 16);
+  let current = 0;
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target) {
+      el.textContent = target;
+      clearInterval(timer);
+    } else {
+      el.textContent = Math.floor(current);
+    }
+  }, 16);
+}
+
+/* ============================================================
+   5. SMOOTH SCROLL PARA LINKS INTERNOS
+   ============================================================ */
+(function initSmoothScroll() {
+  const links = $$('a[href^="#"]');
+  links.forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const id = this.getAttribute('href');
+      if (id === '#') return;
+      const target = $(id);
+      if (!target) return;
+      const headerH = 72;
+      const top = target.getBoundingClientRect().top + window.scrollY - headerH;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+})();
+
+/* ============================================================
+   6. LINK ATIVO NA NAVEGAÇÃO (Scroll Spy)
+   ============================================================ */
+(function initScrollSpy() {
+  const sections = $$('section[id]');
+  const links    = $$('.nav__link[href^="#"]');
+  if (!sections.length || !links.length) return;
+  const onScroll = () => {
+    const scrollY = window.scrollY + 100;
+    let current = '';
+    sections.forEach(sec => {
+      if (scrollY >= sec.offsetTop) current = sec.id;
+    });
+    links.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === `#${current}`) {
+        link.classList.add('active');
+      }
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+
+/* ============================================================
+   7. EFEITO PARALLAX SUAVE NO HERO
+   ============================================================ */
+(function initParallax() {
+  const hero = $('.hero__content');
+  if (!hero) return;
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    if (scrollY < window.innerHeight) {
+      hero.style.transform = `translateY(${scrollY * 0.25}px)`;
+      hero.style.opacity   = `${1 - scrollY / (window.innerHeight * 0.8)}`;
+    }
+  }, { passive: true });
+})();
+
+/* ============================================================
+   8. EFEITO HOVER NOS CARDS DA TIMELINE
+   ============================================================ */
+(function initTimelineHover() {
+  const items = $$('.timeline__content');
+  items.forEach(item => {
+    item.addEventListener('mouseenter', () => {
+      item.style.borderLeftColor = 'var(--verde-claro)';
+      item.style.borderLeftWidth = '4px';
+    });
+    item.addEventListener('mouseleave', () => {
+      item.style.borderLeftColor = '';
+      item.style.borderLeftWidth = '';
+    });
+  });
+})();
+
+/* ============================================================
+   9. ANIMAÇÃO DO PREVIEW DO JOGO
+   ============================================================ */
+(function initGamePreview() {
+  const opts = $$('.jogo-preview__opt');
+  if (!opts.length) return;
+  let current = 0;
+  setInterval(() => {
+    opts.forEach(o => o.classList.remove('jogo-preview__opt--correct'));
+    opts[current % opts.length].classList.add('jogo-preview__opt--correct');
+    current++;
+  }, 2000);
+})();
+
+/* ============================================================
+   10. REVELAÇÃO PROGRESSIVA DA SEÇÃO HERO
+   ============================================================ */
+(function initHeroReveal() {
+  const badge    = $('.hero__badge');
+  const title    = $('.hero__title');
+  const subtitle = $('.hero__subtitle');
+  const btns     = $('.hero__btns');
+  [badge, title, subtitle, btns].forEach((el, i) => {
+    if (!el) return;
+    el.style.opacity   = '0';
+    el.style.transform = 'translateY(30px)';
+    setTimeout(() => {
+      el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+      el.style.opacity    = '1';
+      el.style.transform  = 'translateY(0)';
+    }, 300 + i * 200);
+  });
+})();
+
+/* ============================================================
+   11. EFEITO DE DIGITAÇÃO NO TÍTULO DO HERO (typewriter)
+   ============================================================ */
+(function initTypewriter() {
+  const el = $('.hero__title--yellow');
+  if (!el) return;
+  const text     = el.textContent;
+  const original = text;
+  let   index    = 0;
+  el.textContent = '';
+  el.style.borderRight = '3px solid var(--amarelo)';
+  const type = () => {
+    if (index < text.length) {
+      el.textContent += text[index++];
+      setTimeout(type, 80);
+    } else {
+      // Remove cursor após terminar
+      setTimeout(() => { el.style.borderRight = 'none'; }, 800);
+    }
+  };
+  // Inicia após 1.2s (após animação do hero)
+  setTimeout(type, 1200);
+})();
+
+/* ============================================================
+   12. CONSOLE EASTER EGG
+   ============================================================ */
+console.log(
+  '%c🌱 Soja Sustentável — Agrinho 2026 %c\n' +
+  '"Agro Forte, Futuro Sustentável"\n' +
+  'Site desenvolvido com HTML, CSS e JavaScript puro.',
+  'background:#1a5c2a;color:#f9c22e;font-size:14px;font-weight:bold;padding:8px 16px;border-radius:4px 4px 0 0;',
+  'color:#2d8a47;font-size:12px;padding:4px 0;'
+);
+    </script>
+</body>
+</html>
